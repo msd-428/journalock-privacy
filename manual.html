@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JournaLock 取扱説明書</title>
+<meta name="claude:search" content="Android アプリ JournaLock の利用者向け取扱説明書です。全体ロック、アプリごとの制限、アプリを開く前の質問（ゲート）、目標とテーマ、AI で問いを増やす方法、同期とバックアップを章ごとに説明します。左の目次から章を選んで読む、ドキュメントサイト風のページです。ユーザーガイド、ヘルプ、マニュアル。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;800&family=Noto+Sans+JP:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0f0d,#e6f2ec);--mute:light-dark(#4a5550,#9db3a8);--em:#00a86b;--emd:light-dark(#007a4e,#3fd39a);--pk:light-dark(#ffd6e0,#3a1a24);--line:light-dark(#dfe5e2,#1d3a2d);--side:light-dark(#f3f8f5,#071d13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.75 "Schibsted Grotesk","Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+a{color:var(--emd)}
+code{font-size:.92em;background:var(--side);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+header.top{position:sticky;top:0;z-index:5;display:flex;gap:12px;align-items:center;padding:10px max(16px,3vw);background:var(--em);color:#04140d}
+header.top b{font-weight:800;font-size:18px;white-space:nowrap}
+header.top span{font-size:14px;opacity:.85}
+#menu{margin-left:auto;font:inherit;font-weight:600;background:#04140d;color:#fff;border:0;border-radius:8px;min-height:44px;padding:0 16px;cursor:pointer}
+#q{font:16px inherit;font-family:inherit;width:min(260px,40vw);min-height:40px;border-radius:8px;border:0;padding:0 12px;background:#ffffffee;color:#0b0f0d}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:0 auto}
+nav.toc{display:none;background:var(--side);padding:16px;border-bottom:1px solid var(--line)}
+nav.toc.open{display:block}
+nav.toc h4{margin:14px 0 4px;font-size:13px;color:var(--mute);font-weight:600}
+nav.toc h4:first-child{margin-top:0}
+nav.toc a{display:block;padding:7px 10px;border-radius:6px;color:var(--ink);text-decoration:none;font-size:15px}
+nav.toc a:hover{background:var(--line)}
+nav.toc a.on{background:var(--em);color:#04140d;font-weight:600}
+main{padding:24px max(16px,4vw) 64px}
+section.pg{display:none;max-width:760px}
+section.pg.on{display:block}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.1;margin:0 0 12px;font-weight:800}
+h2{font-size:clamp(26px,3.6vw,34px);line-height:1.15;margin:0 0 10px;font-weight:800}
+h3{font-size:20px;margin:32px 0 8px;font-weight:800}
+h4{font-size:17px;margin:22px 0 6px}
+.lead{font-size:18px;color:var(--mute);margin:0 0 20px}
+.hero{background:var(--em);color:#04140d;margin:-24px calc(-1*max(16px,4vw)) 28px;padding:36px max(16px,4vw)}
+.hero p{max-width:640px;font-size:18px;margin:0}
+.note{background:var(--pk);border-radius:10px;padding:12px 16px;margin:16px 0}
+.note b{display:block}
+.tbl{overflow-x:auto;margin:12px 0}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:600;background:var(--side)}
+figure{margin:20px 0}
+figure svg{width:100%;height:auto;display:block;color:var(--ink)}
+figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+ol.steps{counter-reset:s;list-style:none;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 14px 46px}
+ol.steps>li::before{content:counter(s);position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:var(--em);color:#04140d;font-weight:800;display:grid;place-items:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px;margin:16px 0}
+.cards a{display:block;padding:14px 16px;border:1px solid var(--line);border-radius:10px;text-decoration:none;color:var(--ink)}
+.cards a b{display:block;color:var(--emd)}
+.cards a span{font-size:14px;color:var(--mute)}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:48px;padding-top:16px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;font-weight:600;min-height:44px;display:flex;align-items:center}
+#hits{max-width:760px}
+#hits a{display:block;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink)}
+#hits a b{color:var(--emd)}
+#hits a span{display:block;font-size:14px;color:var(--mute)}
+mark{background:var(--pk);color:inherit}
+.k{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;font-size:.92em;background:var(--side)}
+footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1px solid var(--line)}
+:focus-visible{outline:3px solid var(--emd);outline-offset:2px}
+@media(min-width:900px){
+ .wrap{grid-template-columns:260px minmax(0,1fr)}
+ nav.toc{display:block;position:sticky;top:64px;height:calc(100vh - 64px);overflow-y:auto;border-bottom:0;border-right:1px solid var(--line)}
+ #menu{display:none}
+}
+@media(max-width:600px){header.top span{display:none}#q{width:100%}header.top{flex-wrap:wrap}
+ table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:600}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="top">
+ <b>JournaLock 取扱説明書</b><span>6.1 対応</span>
+ <input id="q" type="search" placeholder="説明書の中を探す" aria-label="説明書の中を探す">
+ <button id="menu" aria-expanded="false" aria-controls="toc">目次</button>
+</header>
+<div class="wrap">
+<nav class="toc" id="toc" aria-label="目次">
+ <h4>はじめに</h4>
+ <a href="#home">この説明書の読み方</a>
+ <a href="#about">JournaLock とは</a>
+ <a href="#setup">最初の設定</a>
+ <a href="#fast">高速検知</a>
+ <h4>ロックとゲート</h4>
+ <a href="#lock">全体ロック</a>
+ <a href="#limit">アプリごとの制限</a>
+ <a href="#gate">アプリを開く前の質問</a>
+ <a href="#unlock">ロック解除時の質問</a>
+ <h4>質問</h4>
+ <a href="#questions">質問の種類</a>
+ <a href="#sets">質問セット</a>
+ <a href="#goals">目標とテーマ</a>
+ <a href="#history">回答履歴</a>
+ <h4>問いを増やす</h4>
+ <a href="#supply">問いの増やし方（4つ）</a>
+ <a href="#chat-ai">チャットの AI に頼む</a>
+ <a href="#folder-ai">フォルダで AI に頼む</a>
+ <a href="#pc">PC で自動で作る</a>
+ <a href="#tuning">生成の量とジャンル</a>
+ <h4>データ</h4>
+ <a href="#data">保存と同期</a>
+ <a href="#backup">バックアップと復元</a>
+ <h4>参考</h4>
+ <a href="#options">設定と既定値の一覧</a>
+ <a href="#faq">迷いやすい動き</a>
+ <a href="#trouble">困ったとき</a>
+ <a href="#glossary">用語集</a>
+</nav>
+<main id="main">
+<div id="hits" hidden></div>
+
+<!-- ============ はじめに ============ -->
+<section class="pg" id="home" data-t="この説明書の読み方">
+<div class="hero">
+<h1>アプリを開く前に、ひと呼吸。</h1>
+<p>JournaLock は、スマホを開く前に短い問いを出し、自分が何をしようとしていたかを振り返るための Android アプリです。この説明書は、使い始めの設定から、問いを AI で増やす方法まで、章ごとに分けて説明します。</p>
+</div>
+
+<h2>全体の仕組み</h2>
+<p>JournaLock は端末の上で常に監視していて、あなたの操作に応じて、次の3つを上から順に判定します。</p>
+<figure>
+<svg viewBox="0 0 760 290" role="img" aria-label="操作が監視を通り、全体ロック、アプリ別の制限、ゲートの順に判定され、それぞれ黒い画面、ホームへ戻す、質問に答えて開く、になる図">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" fill="currentColor" font-family="inherit">
+<text x="95" y="28" text-anchor="middle" font-weight="600">あなたの操作</text>
+<rect x="10" y="45" width="170" height="50" rx="8" fill="none" stroke="currentColor"/><text x="95" y="75" text-anchor="middle">スマホを使い続ける</text>
+<rect x="10" y="125" width="170" height="50" rx="8" fill="none" stroke="currentColor"/><text x="95" y="155" text-anchor="middle">対象のアプリを開く</text>
+<rect x="10" y="205" width="170" height="50" rx="8" fill="none" stroke="currentColor"/><text x="95" y="235" text-anchor="middle">端末のロックを解除</text>
+<rect x="240" y="10" width="270" height="270" rx="12" fill="#00a86b" fill-opacity=".12" stroke="#00a86b" stroke-width="2"/>
+<text x="375" y="32" text-anchor="middle" font-weight="600">JournaLock の監視（上から順に判定）</text>
+<rect x="260" y="45" width="230" height="50" rx="8" fill="var(--bg)" stroke="currentColor"/><text x="375" y="75" text-anchor="middle">① 全体ロック</text>
+<rect x="260" y="125" width="230" height="50" rx="8" fill="var(--bg)" stroke="currentColor"/><text x="375" y="155" text-anchor="middle">② アプリごとの制限</text>
+<rect x="260" y="205" width="230" height="50" rx="8" fill="var(--bg)" stroke="#00a86b" stroke-width="2"/><text x="375" y="235" text-anchor="middle" font-weight="600">③ ゲート（質問）</text>
+<text x="95" y="28" text-anchor="middle" font-weight="600"></text>
+<text x="665" y="28" text-anchor="middle" font-weight="600">結果</text>
+<rect x="570" y="45" width="180" height="50" rx="8" fill="currentColor" fill-opacity=".9"/><text x="660" y="75" text-anchor="middle" fill="var(--bg)">黒い画面でロック</text>
+<rect x="570" y="125" width="180" height="50" rx="8" fill="none" stroke="currentColor"/><text x="660" y="155" text-anchor="middle">ホームへ戻す</text>
+<rect x="570" y="205" width="180" height="50" rx="8" fill="#00a86b"/><text x="660" y="235" text-anchor="middle" fill="#04140d" font-weight="600">答えて、開く</text>
+</g>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<line x1="180" y1="70" x2="238" y2="70" marker-end="url(#ar)"/>
+<line x1="180" y1="150" x2="238" y2="150" marker-end="url(#ar)"/>
+<line x1="180" y1="230" x2="238" y2="230" marker-end="url(#ar)"/>
+<line x1="490" y1="70" x2="568" y2="70" marker-end="url(#ar)"/>
+<line x1="490" y1="150" x2="568" y2="150" marker-end="url(#ar)"/>
+<line x1="490" y1="230" x2="568" y2="230" marker-end="url(#ar)"/>
+</g>
+</svg>
+<figcaption>どれか1つに当たれば、そこで決まります。全体ロック中なら、アプリを開いても黒い画面が優先されます。</figcaption>
+</figure>
+
+<p>3つの機能はそれぞれ独立していて、使うものだけを ON にできます。主役はゲート（アプリを開く前の質問）で、ロックはその土台です。</p>
+
+<h3>問いはどこから来るか</h3>
+<figure>
+<svg viewBox="0 0 760 260" role="img" aria-label="はじめの問い、自作、目標とテーマ、AI から問いが集まり、質問セットで絞られ、ゲートに1問出て、回答が保存され、AI を使う場合は次の問いの材料になる図">
+<defs><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" fill="currentColor">
+<rect x="10" y="10" width="180" height="44" rx="8" fill="none" stroke="currentColor"/><text x="100" y="37" text-anchor="middle">はじめの問い（同梱）</text>
+<rect x="10" y="70" width="180" height="44" rx="8" fill="none" stroke="currentColor"/><text x="100" y="97" text-anchor="middle">自分で作った質問</text>
+<rect x="10" y="130" width="180" height="44" rx="8" fill="none" stroke="currentColor"/><text x="100" y="157" text-anchor="middle">目標とテーマ</text>
+<rect x="10" y="190" width="180" height="44" rx="8" fill="none" stroke="currentColor"/><text x="100" y="217" text-anchor="middle">AI が作った問い</text>
+<rect x="250" y="80" width="140" height="64" rx="8" fill="#00a86b" fill-opacity=".15" stroke="#00a86b"/><text x="320" y="108" text-anchor="middle">端末の中の</text><text x="320" y="128" text-anchor="middle">質問の一覧</text>
+<rect x="430" y="80" width="140" height="64" rx="8" fill="none" stroke="currentColor"/><text x="500" y="108" text-anchor="middle">質問セットで</text><text x="500" y="128" text-anchor="middle">候補を絞る</text>
+<rect x="610" y="80" width="140" height="64" rx="8" fill="#00a86b"/><text x="680" y="118" text-anchor="middle" fill="#04140d" font-weight="600">ゲートに1問</text>
+<rect x="610" y="190" width="140" height="44" rx="8" fill="none" stroke="currentColor"/><text x="680" y="217" text-anchor="middle">回答を保存</text>
+<text x="400" y="202" text-anchor="middle" font-size="13">AI を使う場合、次の問いの材料になる</text>
+</g>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<path d="M190 32 L220 32 L220 104 L248 104" marker-end="url(#ar2)"/>
+<path d="M190 92 L220 92"/>
+<path d="M190 152 L220 152 L220 120 L248 120" marker-end="url(#ar2)"/>
+<path d="M190 212 L220 212 L220 152"/>
+<line x1="390" y1="112" x2="428" y2="112" marker-end="url(#ar2)"/>
+<line x1="570" y1="112" x2="608" y2="112" marker-end="url(#ar2)"/>
+<line x1="680" y1="144" x2="680" y2="188" marker-end="url(#ar2)"/>
+<line x1="610" y1="212" x2="192" y2="212" stroke-dasharray="5 5" marker-end="url(#ar2)"/>
+</g>
+</svg>
+<figcaption>問いの出どころは4つ。どれも端末の中の1つの一覧に入り、アプリごとに選んだ「質問セット」で絞ってから、1問だけゲートに出ます。</figcaption>
+</figure>
+
+<h3>どこから読むか</h3>
+<div class="cards">
+ <a href="#setup"><b>はじめて使う</b><span>権限の設定と、監視が始まるまで</span></a>
+ <a href="#gate"><b>質問を出したい</b><span>アプリを開く前のゲートの設定</span></a>
+ <a href="#lock"><b>使いすぎを止めたい</b><span>全体ロックとアプリごとの制限</span></a>
+ <a href="#goals"><b>目標を追いたい</b><span>目標とテーマ、「した日」の数</span></a>
+ <a href="#supply"><b>問いを増やしたい</b><span>AI に問いを作ってもらう4つの方法</span></a>
+ <a href="#trouble"><b>うまく動かない</b><span>ゲートが出ない・同期されない など</span></a>
+</div>
+
+<div class="note"><b>1日の区切りは朝4時です</b>使用時間の集計、回答履歴の日付、「次の朝4時までロック」などは、すべて午前4:00を日付の境目として扱います。0:00〜3:59 の出来事は前の日に入ります。</div>
+</section>
+
+<section class="pg" id="about" data-t="JournaLock とは">
+<h2>JournaLock とは</h2>
+<p class="lead">アプリを開く直前に短い問いに答え、自分の行動を振り返るアプリです。</p>
+<p>対象のアプリを開く前や、端末のロックを解除した直後に出る質問画面を「ゲート」と呼びます。ゲートで1問に答えると、アプリが開きます。答えは端末に保存され、あとで回答履歴で読み返せます。</p>
+<p>使いすぎを止めるためのロック機能（全体ロック・アプリごとの制限）もありますが、これは土台です。それぞれ独立して ON/OFF できます。</p>
+<h3>できること</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>機能</th><th>何をするか</th><th>章</th></tr></thead><tbody>
+<tr><td>全体ロック</td><td>スマホ全体の使用時間や時間帯で、黒い画面を出してロックします。</td><td><a href="#lock">全体ロック</a></td></tr>
+<tr><td>アプリごとの制限</td><td>アプリごとに連続使用・1日の上限・禁止時間帯を決め、超えたらホームへ戻します。</td><td><a href="#limit">アプリごとの制限</a></td></tr>
+<tr><td>アプリを開く前の質問</td><td>選んだアプリを開く前に、1問のゲートを出します。</td><td><a href="#gate">ゲート</a></td></tr>
+<tr><td>ロック解除時の質問</td><td>端末のロックを解除した直後にゲートを出します。</td><td><a href="#unlock">ロック解除時</a></td></tr>
+<tr><td>目標とテーマ</td><td>決まった間隔で目標についての問いを作り、「した日」を数えます。</td><td><a href="#goals">目標とテーマ</a></td></tr>
+<tr><td>AI で問いを増やす</td><td>チャットの AI・フォルダ越しの AI・PC のどれかで、新しい問いを足します。</td><td><a href="#supply">問いの増やし方</a></td></tr>
+</tbody></table></div>
+<h3>しないこと</h3>
+<ul>
+<li>画面の内容や入力した文字は読みません。使うのは、どのアプリのどの種類の画面が、いつ前に出たかだけです。</li>
+<li>JournaLock 自体はインターネットを使いません。情報を外へ送りません。</li>
+<li>端末の上で AI を動かして問いを作ることはしません。AI を使うときは、あなたが選んだ外の AI（チャットアプリ・フォルダを読む AI・PC）が作ります。</li>
+<li>Android の「強制停止」は防ぎません。強制停止している間は、監視もロックも動きません。</li>
+<li>同期用フォルダを選ばなくても、端末だけで使えます。使えないのは、バックアップと復元、フォルダや PC を使う AI の問いの増やし方だけです。</li>
+</ul>
+<p>個人情報の扱いは <a href="https://msd-428.github.io/journalock-privacy/">プライバシーポリシー</a> にまとめています。アプリの「データと同期」の一番下からも開けます。</p>
+</section>
+
+<section class="pg" id="setup" data-t="最初の設定">
+<h2>最初の設定</h2>
+<p class="lead">必須の権限は3つ。そろえば、監視は自動で始まります。</p>
+<h3>必須と推奨</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>項目</th><th>何のためか</th><th>無いとどうなるか</th></tr></thead><tbody>
+<tr><td><b>使用状況アクセス</b>（必須）</td><td>今どのアプリが前に出ているかを知るため。</td><td>監視を始められません。監視中に外れると、高速検知が無効なら「監視を停止しました」と通知して止まります。許可し直して JournaLock を開けば戻ります。</td></tr>
+<tr><td><b>他のアプリの上に表示</b>（必須）</td><td>黒いロック画面とゲートを出すため。</td><td>監視を始められません。途中で外れると「ロック画面を表示できません」と通知して止まります。</td></tr>
+<tr><td><b>通知</b>（必須）</td><td>監視中の常駐表示と、警告のため。</td><td>監視を始められません。</td></tr>
+<tr><td>同期用フォルダ（推奨）</td><td>バックアップ、PC やフォルダの AI との連携のため。</td><td>端末だけで使えます。ただし「最後の同期」には失敗と出ます（端末だけで使うなら気にしなくて大丈夫です）。</td></tr>
+<tr><td>バッテリー最適化から外す（推奨）</td><td>監視が省電力で止められにくくするため。</td><td>端末によっては監視が止まりやすくなります。</td></tr>
+<tr><td>高速検知（推奨）</td><td>アプリの切り替えをすぐ検知するため。</td><td>最大4秒遅れて判定します。<a href="#fast">高速検知</a>を参照。</td></tr>
+</tbody></table></div>
+<h3>手順</h3>
+<ol class="steps">
+<li>メイン画面の設定の欄を開き、それぞれの「設定を開く」「許可する」「フォルダを選択」を押します。</li>
+<li>使用状況アクセス・他のアプリの上に表示・高速検知では、設定画面へ移る前に、何に使うかの説明が出ます。「同意して設定を開く」で進みます（「同意しない」で閉じれば何も変わりません）。</li>
+<li>必須の3つがそろったら、メイン画面を開くだけで監視が始まります。表示は「監視を準備中」から「監視中」に変わります。</li>
+<li>6つ全部がそろうと、メイン画面の設定の欄は1行に畳まれます。足りないものがあると「未設定の権限または推奨項目があります」と出ます。</li>
+</ol>
+<div class="note"><b>監視を止めるボタンはありません</b>意図して止めたいときは、Android の設定 → アプリ → JournaLock → 「強制停止」を使います。止めた後は、JournaLock を自分で開くまで再開しません（再起動しても再開しません）。開くと権限を確かめて、自動で再開します。</div>
+<p>「設定を読み込めないため、監視を始められません」と出たときは、監視の常駐は動いていても、ロックやゲートは始まっていません。各モードの設定と「データと同期」を確かめてください。</p>
+</section>
+
+<section class="pg" id="fast" data-t="高速検知">
+<h2>高速検知（ユーザー補助）</h2>
+<p class="lead">アプリの切り替えを、待ち時間なしで検知します。必須ではありません。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>状態</th><th>しくみ</th><th>体感</th></tr></thead><tbody>
+<tr><td>有効</td><td>切り替えの知らせを Android から直接受け取る。</td><td>「✓ 有効（即座に検知）」。切り替えた瞬間に判定します。</td></tr>
+<tr><td>無効</td><td>使用状況を定期的に見に行く。</td><td>「無効（最大4秒の遅れ・電池消費が増えます）」。切り替え直後は1秒、落ち着くと2〜4秒ごとに確かめます。</td></tr>
+</tbody></table></div>
+<p>受け取るのは、アプリを見分ける名前と、表示された画面の種類を示す名前だけです。画面の内容や入力した文字は読みません。</p>
+<h3>Play ストア以外から入れた場合</h3>
+<p>ユーザー補助を ON にする前に、Android の 設定 → アプリ → JournaLock → 右上の「⋮」→「制限された設定を許可」が必要です。そのあと「高速検知（ユーザー補助）」の設定から「JournaLock 高速検知」を有効にします。</p>
+<ul>
+<li>強制停止すると、高速検知は OFF になります。</li>
+<li>端末の再起動だけでは OFF になりません。</li>
+</ul>
+</section>
+
+<!-- ============ ロックとゲート ============ -->
+<section class="pg" id="lock" data-t="全体ロック">
+<h2>全体ロック（モード1）</h2>
+<p class="lead">スマホ全体の使いすぎを、黒い画面で止めます。</p>
+<p>ロックのかけ方は3種類あります。どれも初めは OFF です。2つ以上が同時に当たったときは、<b>朝4時までのロック → 禁止時間帯 → 一時ロック</b> の順に優先します。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>種類</th><th>いつロックするか</th><th>いつ明けるか</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>一時ロック</td><td>前の一時ロックが明けてからの使用時間が上限に達したとき。</td><td>決めたロック時間が過ぎたとき。明けると、この数えだけ0に戻ります。朝4時にも0から数え直します。</td><td>上限 2時間・ロック 15分</td></tr>
+<tr><td>朝4時までのロック</td><td>その日の使用時間の合計が上限に達したとき。一時ロックでは0に戻りません。</td><td>次の朝4時。両方の数えが0に戻ります。</td><td>上限 4時間</td></tr>
+<tr><td>禁止時間帯</td><td>決めた時間帯に入ったとき。日をまたいでも指定できます。</td><td>終わりの時刻の次の分。23:00〜07:00 なら 07:01 に明けます。</td><td>23:00〜07:00</td></tr>
+</tbody></table></div>
+<p>時間はキーボードで打たず、「時間・分・秒」のドラムと時刻のピッカーで選びます。上限を0秒にすると、明けた直後にもう一度ロックします。</p>
+<h3>数える時間・数えない時間</h3>
+<ul>
+<li><b>数えない:</b> 画面が消えている間、ロックを解除する前、全体ロック中、JournaLock 自身・端末の設定・電話を使っている間。</li>
+<li><b>数える:</b> ホーム画面にいる時間、ゲートに答えている時間。</li>
+<li>画面が点いただけでは数えず、操作できる状態になってから数えます。</li>
+<li>禁止時間帯が明けても、使用時間の数えは消えません。</li>
+<li>メイン画面の「今日の使用時間」は、一時ロックで0に戻らない、その日の合計です。</li>
+</ul>
+<h3>黒い画面で見えるもの</h3>
+<ul>
+<li>右上に、ロックの理由がいつも出ます。一時ロックは「1日の利用上限に達しました」、朝4時までのロックは「1日の利用上限に達したため、次の朝4時までロックします」、禁止時間帯は「全体禁止時間帯です」です。一時ロックの文も「1日の」で始まるので、朝4時までのロックと取り違えないでください。</li>
+<li>時間で明けるロックは、残り時間を中央に出します（1時間以上は H:MM:SS、1時間未満は M:SS）。禁止時間帯は「07:00 まで」の形です。</li>
+<li>「ロック中に使えるアプリ」に入れたアプリは、ロック中でも開けます。そのうち最大5つに★を付けると黒い画面に並び、残りは「▲」の一覧から開きます。</li>
+<li>ロック中に使えるアプリを外すと、★も一緒に外れます。</li>
+<li>ロック中に使えるアプリと、端末の設定・電話などは黒い画面で覆いません。ロック中に使えるアプリには、アプリごとの制限とゲートは効きます。</li>
+</ul>
+<p>メイン画面には「朝4時まで 4時間 ／ 一時ロック 2時間→15分 ／ 禁止 23:00〜07:00」のように、ON のルールが短くまとまって出ます。</p>
+</section>
+
+<section class="pg" id="limit" data-t="アプリごとの制限">
+<h2>アプリごとの制限（モード2）</h2>
+<p class="lead">ルールの組（プリセット）を作り、アプリに割り当てます。</p>
+<p>プリセットは、複数のアプリに使い回せるルールの組です。割り当てていないアプリは「制限しない」です。当たると、そのアプリを閉じてホームへ戻し、「（アプリ名）はロック中です（残り N秒）」と短く表示します。</p>
+<h3>プリセットの3つのルール</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>ルール</th><th>当たる条件</th><th>当たった後</th></tr></thead><tbody>
+<tr><td>連続使用</td><td>続けて使った時間が「1回の利用上限」に達した。</td><td>「ロック時間」の間、開いてもホームへ戻します。</td></tr>
+<tr><td>1日の利用上限</td><td>そのアプリのその日の合計が上限に達した。</td><td>次の朝4時までロックします。</td></tr>
+<tr><td>禁止時間帯</td><td>決めた時間帯に入った。</td><td>終わりの時刻の次の分までロックします。</td></tr>
+</tbody></table></div>
+<h3>最初から入っているプリセット</h3>
+<div class="tbl"><table><thead><tr><th>名前</th><th>連続使用</th><th>1日の上限</th></tr></thead><tbody>
+<tr><td>SNS用</td><td>15分使ったら15分ロック</td><td>1時間</td></tr>
+<tr><td>動画用</td><td>30分使ったら15分ロック</td><td>2時間</td></tr>
+</tbody></table></div>
+<p>新しく作るプリセットは、全ルールが OFF・連続使用 15分→15分・1日の上限 1時間 から始まります。名前が空なら「無名プリセット」です。</p>
+<h3>アプリに割り当てる</h3>
+<p>プリセットは、アプリに割り当てるまで何も制限しません。</p>
+<ol class="steps">
+<li>モード2の「アプリへの割り当て」で「＋ アプリを追加」を押し、アプリを選びます。</li>
+<li>続けて、使うプリセットを選びます。行が足されます。</li>
+<li>画面下の「保存」を押します。</li>
+</ol>
+<p>やめるときは、その行の「外す」か「制限しない」を選んで保存します。</p>
+<h3>操作のコツ</h3>
+<ul>
+<li>プリセットの編集窓の「決定」は画面の下書きに入れるだけです。端末に残すには、画面下の「保存」を押します。</li>
+<li>プリセットを消すときは、何個のアプリが「制限しない」に戻るかを確かめる画面が出ます。</li>
+<li>数え方は全体ロックと同じで、画面が消えている間などは増えません。連続使用は、アプリを開き直した時点から数え直します。</li>
+<li>連続使用や禁止時間帯のロックが明けても、そのアプリのその日の合計は残ります。たとえば SNS用なら、15分ごとのロックが明けても、合計1時間に達すれば朝4時まで開けません。</li>
+<li>全体ロック中でも、ロック中に使えるアプリにはこのルールが効きます。</li>
+</ul>
+</section>
+
+<section class="pg" id="gate" data-t="アプリを開く前の質問">
+<h2>アプリを開く前の質問（ゲート）</h2>
+<p class="lead">選んだアプリを開くたびに、1問に答えてから開く画面です。</p>
+<h3>設定のしかた</h3>
+<ol class="steps">
+<li>メイン画面 → モード3「ジャーナル要求」→「対象アプリと質問セット」の「＋ アプリを追加」で、ゲートを出したいアプリを選びます。</li>
+<li>アプリごとに、どの<a href="#sets">質問セット</a>から出すかを選びます。初めは「全ての質問」です。</li>
+<li>答えたあと、同じアプリでゲートを休む時間を決めます（初めは15分）。この値は全部の対象アプリで共通です。アプリによって変えたいときは、質問セットを分けてセットの休む時間を使います。</li>
+<li>画面下の「保存」を押します。</li>
+</ol>
+<h3>いつ出るか</h3>
+<ul>
+<li>対象のアプリに<b>新しく切り替わったとき</b>だけ出ます。使い続けている途中で休む時間が切れても、その場では出ません。一度ほかへ移って戻ると、出るかどうかを判定し直します。</li>
+<li>全体ロック中なら黒い画面が、アプリごとの制限に当たっていればホームへ戻すほうが先です。</li>
+<li>ゲートを出している間に別のアプリへ移ると、そのゲートは消えます。</li>
+<li>アプリから写真を選ぶ画面を開いて戻る、のような一時的な画面では、出し直しません。</li>
+</ul>
+<h3>ゲートの画面</h3>
+<ul>
+<li>問いは常に1問です。選択肢はふつう複数選べます（次に行動する日を聞く問いなど、1つだけ選ぶ問いもあります）。自由記述の欄は1行から始まり、書くと5行まで広がります。</li>
+<li>選択肢を1つも選ばず、自由記述も空のときだけ「選択肢を選ぶか、自由記述を入力してください」と出ます。</li>
+<li><b>記録して開く</b>: 答えを保存してアプリを開きます。保存できなかったときはゲートと入力を残すので、もう一度押せます。</li>
+<li><b>開かずにホームへ戻る（入力は破棄）</b>: 確かめずにホームへ戻ります。</li>
+<li><b>質問を変える</b>: 代わりの1問（代打の質問）を決めてあるときだけ、一番下に出ます。入力があれば、1回目は案内を出し、3秒以内の2回目で替わります。1つのゲートで1回だけです。飛ばした問いは答えたことにならず、しばらく休みます（一回きりの問いは「質問を休ませる時間」、出題の間隔がある問いはその間隔）。代打の質問を出しているときは、このボタンは出ません。</li>
+<li>AI がこれまでの答えから作った問いには、上に「▶ 前回のあらすじ 9/21」のような見出しが付きます。開くと、元の問い・選んだ答え・自由記述が読めます。</li>
+</ul>
+<h3>戻るキー</h3>
+<ul>
+<li>キーボードが出ているときは、キーボードだけを閉じます。入力は残ります。</li>
+<li>キーボードが出ていないときは、1回目で「もう一度「戻る」で閉じます」と3秒出し、その間の2回目でホームへ戻ります。</li>
+<li>背景を押しても閉じません。</li>
+</ul>
+<h3>休む時間（もう一度出るまで）</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>設定</th><th>どこで決めるか</th><th>効き方</th></tr></thead><tbody>
+<tr><td>アプリごとにゲートを休む時間</td><td>モード3「回答後の間隔」（初め15分）</td><td>答えたアプリだけ、この時間はゲートを出しません。朝4時に前の日の分は消えます。</td></tr>
+<tr><td>このセットのゲートを休む時間</td><td>質問セットの編集画面（初めは空欄）</td><td>同じセットを使う全部のアプリで休みを共有します。朝4時をまたいでも残ります。空欄なら上の設定を使います。</td></tr>
+</tbody></table></div>
+<p>休みは<b>答えたときだけ</b>始まります。ホームへ戻る・アプリから離れる・質問を変える、では始まりません。間隔の値を変えても、進行中の休みはそのままで、次に答えたときから新しい値になります。</p>
+<h3>出せる問いが無いとき</h3>
+<p>休み中の問いを除いて候補が0件になったら、次の順に代わりを探します。</p>
+<ol class="steps">
+<li>代打の質問（決めてあれば）</li>
+<li>繰り返しの質問の「もう一度出すまでの時間」を無視して探す</li>
+<li>一回きりの質問の休みも無視して探す</li>
+<li>内蔵の1問「なぜこのアプリを開こうとしていますか？」（5つの選択肢つき）</li>
+</ol>
+<p>このため、出題の間隔の途中の問いでも、ほかに出せる問いが無ければ出ることがあります。端末に問いが1件も無いときは、内蔵の3問を使います。</p>
+<p>質問セットで「出せる質問が無いときはゲートを出さない」を ON にすると、この順に進まず、ゲートを出しません（そのときは休みも記録も作りません）。</p>
+</section>
+
+<section class="pg" id="unlock" data-t="ロック解除時の質問">
+<h2>ロック解除時の質問</h2>
+<p class="lead">端末のロックを解除した直後に、ゲートを出します。</p>
+<p>メイン画面 →「ゲートの設定（ロック解除時・代打の質問）」で「端末のロック解除時にジャーナルを要求する」を ON にします。初めは OFF です。全体ロック中は黒い画面が先で、このゲートは出ません。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>設定</th><th>初めの値</th><th>効き方</th></tr></thead><tbody>
+<tr><td>回答後、解除時のゲートを休む時間</td><td>0秒</td><td>答えたあと、この時間は解除しても出しません。0秒なら毎回出ます。</td></tr>
+<tr><td>「開かずにホームへ戻る」を出す</td><td>ON</td><td>OFF にすると、戻るボタンが消え、答えるまで閉じられません（キーボードは閉じられます）。</td></tr>
+<tr><td>解除時に出す質問を編集 ›</td><td>—</td><td>固定の「解除時」セットの画面へ進みます。</td></tr>
+</tbody></table></div>
+<p>解除時の問いは、固定の質問セット「解除時」から出ます。中身の追加・編集は「質問セットと質問」で「解除時」を選んで行います。「解除時」セットの「一回きりを条件に関わらず含める」は、新しく使い始めた端末では ON です。ON だと、出せる一回きりの問いがあれば、それを先に出します。「解除時」セットは、ふつうの対象アプリに割り当てることもできます。</p>
+<p>解除時のゲートの休みは、セットの「このセットのゲートを休む時間」ではなく、上の「回答後、解除時のゲートを休む時間」で決まります（前の日の分は朝4時に消えます）。一方、セットの「出せる質問が無いときはゲートを出さない」は解除時にも効きます。</p>
+<p>解除のゲートで答えた問いが完了や休みになると、同じ問いをふつうの候補として用意していたアプリ用のゲートは閉じます（代打として用意していたゲートは残ります）。アプリ用のゲートで答えたときも、解除のゲートに同じ決まりが働きます。</p>
+<p>この画面の3つの設定は、画面下の「保存」で決まります。代打の質問だけは、選んだ時点で決まります。</p>
+</section>
+
+<!-- ============ 質問 ============ -->
+<section class="pg" id="questions" data-t="質問の種類">
+<h2>質問の種類</h2>
+<p class="lead">問いは、作り手と寿命で分かれます。</p>
+<p>メイン画面 →「質問と記録」→「質問セットと質問」でセット一覧が開きます。セットを押すと、その条件に合う問いが「自作質問」「AIが作った質問」に分かれて並びます。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>種類</th><th>どう作るか</th><th>特徴</th></tr></thead><tbody>
+<tr><td>はじめの問い</td><td>問いが1件も無い端末に、自動で入ります。すでに問いがある端末では、質問一覧の下の「はじめの問いを入れる」で入れられます。</td><td>自作の繰り返しの問いとして入り、一度出ると次まで1日空きます。ラベル「はじめの問い」付き。</td></tr>
+<tr><td>自作質問</td><td>「＋ 質問を追加」で自分で書きます。</td><td>選択肢・時間帯・一回きり・残し方・出題の間隔を、問いごとに決められます。</td></tr>
+<tr><td>AI の問い</td><td><a href="#supply">問いの増やし方</a>で選んだ AI が作ります。</td><td>一回きりで、決まった日数がたつと自動で止まります。</td></tr>
+<tr><td>AI のフォローアップ</td><td>PC で自動で作るときだけ。</td><td>自由記述に書いたことを、もう一歩深く聞く一回きりの問いです。あいまいな答えには「こういう意味ですか？」と確かめる問いになります。</td></tr>
+<tr><td>目標とテーマの問い</td><td><a href="#goals">目標とテーマ</a>から、決まった間隔で作られます。</td><td>「した日」の数に使えます。</td></tr>
+</tbody></table></div>
+<h3>自作質問で決められること</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>欄</th><th>初めの値</th><th>説明</th></tr></thead><tbody>
+<tr><td>質問文</td><td>必須</td><td>空では保存できません。</td></tr>
+<tr><td>選択肢</td><td>空</td><td>1行に1つ。1行の中のカンマや「、」でも分かれます（「はい、少し」は2つになります）。空なら自由記述だけの問いです。</td></tr>
+<tr><td>一回きり</td><td>OFF</td><td>ON にすると、終わったら出なくなります。</td></tr>
+<tr><td>完了扱いの選択肢</td><td>未選択</td><td>一回きりの問いで、どの答えなら「終わり」にするか。空ならどの答えでも終わりです。</td></tr>
+<tr><td>出題時間帯</td><td>終日</td><td>この時間帯だけ候補になります。始まりの時刻は含み、終わりは含みません。始まりと終わりが同じなら終日です。</td></tr>
+<tr><td>一度出した後、次に出すまでの時間</td><td>0時間0分</td><td>ゲートに出した時から数えます。答えずに閉じても、飛ばしても、この時間は出ません。</td></tr>
+<tr><td>残し方</td><td>ずっと残す</td><td>「入れ替わる」を選ぶと、7・14・21・30日（初め21日）たったら出題を止めて護美箱へ移します。消えはしません。</td></tr>
+</tbody></table></div>
+<h3>一回きりの問いの終わり方</h3>
+<p>完了扱いの答えを選べば、以後は出ません。それ以外の答えなら「まだ」として、決めた時間（初め60分）休ませてから、また候補に戻します。この休みの長さはモード3の「一回きりの質問」で決めます。同じ休みは、ゲートで「質問を変える」を押して飛ばした問いにも使います。</p>
+<h3>AI の問いの出題の間隔</h3>
+<p>AI の問いには、生成の設定の「同じ問いを、もう一度出すまで」（初め6時間）が付きます。1問ごとに変えたいときは、問いのカードの「⋯」→「出題の間隔」で変えます。</p>
+<h3>AI の問いが止まるまで</h3>
+<p>AI の一回きりの問いは、端末に入ってから、ジャンルごとに決めた日数（初め14日、振り返りは21日、フォローアップは5日）を過ぎると、答えたかどうかに関わらず止まります。止まった問いは再開できません。</p>
+<h3>護美箱</h3>
+<p>出題しなくなった問い（終わった・止めた・自動で止まった）は、「全ての質問」を開いたときだけ一番下の「護美箱」に集まります。初めは閉じていて、件数だけが見えます。</p>
+<ul>
+<li>手で止めた問いは「出題を再開」で戻せます。</li>
+<li>自動で止まった AI の問いは戻せません。自作の問いは、護美箱の行から編集を開き、「ずっと残す」にして保存すれば戻ります。「入れ替わる」のまま保存し直すと、その日から数え直して戻ります。</li>
+<li>「護美箱のN件を削除」で完全に消せます。回答の記録は消えません。</li>
+</ul>
+<h3>ラベルとジャンル</h3>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>ラベル</th><th>ジャンル</th></tr></thead><tbody>
+<tr><td>誰が付けるか</td><td>自分</td><td>AI（あとから自分で付け替えも可）。AI の問いだけが持ち、自作の問いには付きません。</td></tr>
+<tr><td>どこで使うか</td><td>この端末の中だけ。質問セットの条件に使う。</td><td>質問セットの条件と、AI が次にどのジャンルを作るかの配分。</td></tr>
+<tr><td>付け方</td><td>問いのカードの「⋯」→「ラベル」</td><td>問いのカードの「⋯」→「ジャンル」</td></tr>
+</tbody></table></div>
+<p>ラベル自体を消すときは、セット一覧の「この端末のラベル」→「ラベルの管理」から。消しても問いは残ります。</p>
+</section>
+
+<section class="pg" id="sets" data-t="質問セット">
+<h2>質問セット</h2>
+<p class="lead">「このアプリにはこの問いだけ」を決める入れ物です。</p>
+<p>アプリごとに1つのセットを割り当てます。ゲートは、そのセットに入っている問いから1問を選んで出します。</p>
+<h3>入れ方は2通り</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>入れ方</th><th>どう決まるか</th></tr></thead><tbody>
+<tr><td>条件で集める</td><td>ラベル・ジャンル・繰り返しかどうか・作成元（AI／自作）で集めます。違う種類の条件は「全部に当てはまる」、同じ種類の中で複数選ぶと「どれかに当てはまる」。何も選ばない条件は絞りません。</td></tr>
+<tr><td>選んだ質問だけ</td><td>下の一覧で「入れる」にした問いだけを出します。条件は使いません（元の条件は消えずに残るので、戻せば元どおり）。</td></tr>
+</tbody></table></div>
+<h3>出題の繰り返し（一回きりを先に）</h3>
+<p>条件の1つ「出題の繰り返し」は、次の4つから選びます。初めは「一回きりを先に（標準）」で、「全ての質問」もこれで固定です。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>選択</th><th>候補</th></tr></thead><tbody>
+<tr><td>一回きりを先に（標準）</td><td>出せる一回きりの問いが1つでもあれば、一回きりの問いだけ。無ければ繰り返しの問いも。ピン留めした問いは残ります。</td></tr>
+<tr><td>一回きりも繰り返しも（順番なし）</td><td>両方を同じように。</td></tr>
+<tr><td>繰り返しだけ</td><td>繰り返しの問いだけ。</td></tr>
+<tr><td>一回きりだけ</td><td>一回きりの問いだけ。</td></tr>
+</tbody></table></div>
+<div class="note"><b>AI で問いを増やし始めたら、自分の問いが出なくなった？</b>AI の問いは一回きりなので、標準の「一回きりを先に」では、AI の問いが残っている間は自作の繰り返しの問いや「はじめの問い」が候補から外れます。混ぜて出したいときは、セットを作って「一回きりも繰り返しも（順番なし）」を選び、アプリに割り当てます。</div>
+<h3>例外（ピン留めと除外）</h3>
+<ul>
+<li><b>ピン留め</b>: 条件に合わなくても、候補に入れます。必ず出るわけではありません。</li>
+<li><b>除外</b>: どんなときも候補から外します。</li>
+<li>強さの順は <b>除外 ＞ ピン留め・「一回きりを条件に関わらず含める」 ＞ 条件</b> です。</li>
+</ul>
+<h3>ラベルを消したとき</h3>
+<p>ラベルを消しても、セットの条件からは消えません。そのラベルに合う問いが無くなるので、セットが急に0件になることがあります。セットの編集で消したラベルのチェックを外して保存してください。同じ名前でラベルを作り直しても、元の条件には戻りません。</p>
+<h3>決まったセット</h3>
+<ul>
+<li><b>全ての質問</b>: 消せず、条件も変えられません。割り当てていないアプリはここを使います。ゲートの2つの設定だけは変えられます。</li>
+<li><b>解除時</b>: ロック解除時のゲートはいつもこのセットを使います。消せません。ふつうのアプリに割り当てることもできます。</li>
+</ul>
+<h3>セットのゲートの設定</h3>
+<ul>
+<li><b>回答後、このセットのゲートを休む時間</b>: 同じセットのアプリ全部で休みを共有します。空欄ならアプリごとの休みを使います。</li>
+<li><b>出せる質問が無いときはゲートを出さない（代打の質問も出さない）</b>: 初め OFF。ON にすると、候補が0件のときはゲートを出しません。</li>
+</ul>
+<h3>件数の見方</h3>
+<p>編集画面の「この条件に合う質問: N件」は、実際に出る可能性がある数です（終わった一回きりと自動で止まった問いは数えません）。0件のときは、条件を1つずつ外したら何件になるかが出るので、どの条件で0件になったかが分かります。</p>
+<h3>代打の質問</h3>
+<p>出せる問いが無いときと、ゲートで「質問を変える」を押したときに出す1問です。メイン画面 →「ゲートの設定」→「代打の質問を選ぶ」で、出題中の自作質問から選びます（選んだ時点で決まります）。代打の質問は、セットの条件や、その問いの出題の間隔に関係なく出ます。その問いを消したり止めたりすると「選び直してください」と出ます。</p>
+<h3>よくある操作</h3>
+<ul>
+<li><b>自分用の分類でセットを作る</b>: 問いの「⋯」→「ラベル」で新しいラベルを付ける → セット一覧で「＋ セットを作成」→ ラベルの条件でそのラベルを選ぶ →「保存」。</li>
+<li><b>1問だけ特別に入れる・外す</b>: セットの「⋯」→「編集」→「自作」または「AI 生成」の見出しを開く → 問いの「ピン留め」か「除外」→「保存」。</li>
+</ul>
+</section>
+
+<section class="pg" id="goals" data-t="目標とテーマ">
+<h2>目標とテーマ</h2>
+<p class="lead">決まった間隔で問いを作り、「した日」を数えます。</p>
+<div class="tbl"><table class="stack"><thead><tr><th></th><th>目標</th><th>テーマ</th></tr></thead><tbody>
+<tr><td>終わり</td><td>達成したら終わる</td><td>ずっと続ける</td></tr>
+<tr><td>「選んだら達成」の答え</td><td>1つ付けられる</td><td>付けられない</td></tr>
+<tr><td>例</td><td>今月中に後回しの手続きを1つ終える</td><td>SNS を控える</td></tr>
+</tbody></table></div>
+<p>メイン画面 →「目標とテーマ」→「目標・テーマを追加」で編集画面が開きます。直すときも同じ画面です。目標もテーマも0件のときは「サンプルを入れる」で3つの例を入れられます。サンプルは AI の種類「事実」で入るので、問いの増やし方が「増やさない」のままでは問いが作られません。決まった文に変えるか、増やし方を選んでください。</p>
+<h3>編集画面の流れ</h3>
+<ol class="steps">
+<li><b>この目標／このテーマ</b>: 名前（必須）、目標かテーマか、期限（なくてもよい）、問いを定期的に作るか。期限を過ぎると、その目標の問いは作られなくなります。</li>
+<li><b>問いの文</b>: 「決まった文」か、AI に作らせる種類を選びます。</li>
+<li><b>答えの選択肢</b>: 選択肢と、それぞれの役目の印を決めます。</li>
+<li><b>届け方</b>: 何日ごとに作るか、出す時間帯、答えないまま何日出すか。</li>
+<li><b>この設定だとこうなります</b> を読んで、<b>保存</b>。</li>
+</ol>
+<h3>問いの文の種類</h3>
+<ul>
+<li><b>決まった文</b>: 書いた文をそのまま出します。AI は使いません。</li>
+<li><b>AI の種類</b>: 「事実」「TODO」「振り返り」「深掘り」「確認」「AI への指示を自分で書く」。選ぶと見本の指示が入り、直せます。種類の名前から裏で足される指示はありません。AI に渡るのは、見えている指示と問いの例、深掘り・確認ではこれに前の答えが加わります。</li>
+<li><b>問いの例</b>: 書くと、AI はそれに近い問い（またはそのもの）を作ります。</li>
+<li>「＋ 種類を足す」で複数を組み合わせると、問いを作る日ごとに「出る割合」に従って1つ選びます。3 と 1 なら 75% と 25% です。</li>
+<li>「深掘り」「確認」は、この目標の前の問いと答えを1件使います（自由記述があればそれも）。この答えは AI への依頼に入ります。使える答えが無い日はほかの種類から選び、ほかの種類も無ければその日は作りません。</li>
+<li>「AI に渡す文を見る」で、実際に AI に渡る文を確かめられます。</li>
+</ul>
+<div class="note"><b>AI の種類を使うには</b>「問いの増やし方」を「増やさない」以外にしておく必要があります。決まった文だけなら、AI の設定は要りません。</div>
+<h3>選択肢の印</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>印</th><th>意味</th></tr></thead><tbody>
+<tr><td>した日に数える</td><td>この答えを選んだ日を「した日」に数えます。</td></tr>
+<tr><td>選んだら達成（目標だけ・1行だけ）</td><td>この答えを選ぶと目標は達成済みになり、問いを作らなくなります。習慣の目標には付けないでください。</td></tr>
+<tr><td>置く所（AI の種類があるとき）</td><td>AI が作る選択肢の前に置くか、後に置くか。</td></tr>
+</tbody></table></div>
+<p>AI の種類で「AI の選択肢だけ」を選ぶと、決まった選択肢は付かず、「した日」にも数えません。数える日は「問いを作った日の前日」（初め）か「問いを作った日」から選べます。答えるのが後日になっても、数える日は変わりません。</p>
+<h3>届け方</h3>
+<ul>
+<li><b>問いを作る間隔</b>: 1〜36,500日。初めは1日。ゲートに出る間隔ではなく、問いを作る周期です。</li>
+<li><b>出す時間帯</b>: 選ばなければ終日。</li>
+<li><b>未回答の問いを出題する日数</b>: 空なら間隔と同じ。過ぎると自動で止まり護美箱へ。</li>
+<li><b>1日に作る問いの上限</b>: 一覧の上で、全部の目標・テーマを合わせて1〜20問（初め3問）。アプリが作るときは、決まった文は数えません。PC で自動で作るときは、PC の1回の実行ごとに数え、決まった文だけの目標も数えます。</li>
+</ul>
+<h3>保存するとき</h3>
+<p>直した設定は、次に問いを作る日から効きます。まだ答えていない問いが残っていると「まだ答えていない問いが N 件あります」と出るので、選びます。</p>
+<ul>
+<li><b>残して保存</b>: 届いている問いはそのまま。</li>
+<li><b>取り下げて保存</b>: 前の設定で作られた、まだ答えていない問いを取り下げます。保存の後に遅れて届いた前の設定の問いも取り下げます。答えた問いやほかの目標には影響しません。</li>
+</ul>
+<h3>一覧と「した日」の数</h3>
+<p>一覧には、目標・テーマごとに、直前の1週間（月曜〜日曜）の「した日」の数が出ます。「数え方と日別の状態」を開くと、日ごとに 答えた・答えていない・問いが届いていない・まだ同期を確かめていない が分かれて見えます。「問いが届いていない」は「しなかった日」という意味ではありません。</p>
+<p>数えるのは、最新の回答の日の2日前までです。それより後の日は、同期がきちんとできていても「まだ同期を確かめていない」と出ます。数える印の付いた答えが無い目標では、日数を出しません。設定を変えても、過去の問いと答えの数え方は変わりません。</p>
+<h3>目標の問いが出ないとき</h3>
+<p>編集画面の下「この目標の状態」を開くと、問いが入る質問セット（見込み）、最近届いた問い（5件まで）、問いを作る予定が見られます。問いが作られても、ゲートのセットに入らなければ出ません。休止しても、すでに届いた問いは答えるか自動で止まるまで残ります。</p>
+<ul>
+<li><b>休止／再開</b>: 目標を消さずに、問いを作るのだけ止めます。</li>
+<li><b>削除</b>: 右端の「⋯」から。届いた問いと回答の記録は消えません。</li>
+</ul>
+<h3>期限を過ぎた目標</h3>
+<p>PC で自動で作っている場合、期限の翌朝に節目の問いが1問届きます。期間と目標の名前を入れて、目標を知らない友達に3行（1行目は事実、2行目は気持ち、3行目は次の一手）で伝えるよう頼む問いで、答えは「続ける／変える／終える／分からない」。どれを選んでも目標の設定は変わりません。答えないままだと、届いてから14日で止まります。ほかの増やし方では節目の問いは作られず、問いは黙って止まります。</p>
+</section>
+
+<section class="pg" id="history" data-t="回答履歴">
+<h2>回答履歴</h2>
+<p class="lead">この端末に保存した答えを、新しい順に読み返せます。</p>
+<p>メイン画面の「回答履歴」から開きます。朝4時で日付を区切り、「9月23日（水）」の見出しでまとめます。各答えには、日時・どのゲートか（アプリ用／ロック解除／全体ロック）・アプリ名・問い・選んだ答え・自由記述が出ます。</p>
+<ul>
+<li>「すべて」「自由記述あり」「AI 質問」で絞り込めます。</li>
+<li>初めは50件。続きがあれば「もっと見る」で50件ずつ増えます。</li>
+<li>開いている間に答えが増えても、自動で反映されます。</li>
+<li>読むだけの画面です。答えの編集や削除はできません。</li>
+<li>目標・テーマの問いへの答えなら、「元の目標・テーマを編集」から、その目標の設定を開けます（目標が残っているときだけ）。</li>
+</ul>
+</section>
+
+<!-- ============ 問いを増やす ============ -->
+<section class="pg" id="supply" data-t="問いの増やし方（4つ）">
+<h2>問いの増やし方</h2>
+<p class="lead">AI に新しい問いを作ってもらう方法を、4つから1つ選びます。</p>
+<p>メイン画面 →「AI質問の生成設定」の一番上「問いの増やし方」→「増やし方を選ぶ ›」で選びます。新しく使い始めたときは「増やさない」です。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>増やし方</th><th>要るもの</th><th>手間</th><th>向いている人</th></tr></thead><tbody>
+<tr><td><b>増やさない（はじめの問いだけ）</b></td><td>なし</td><td>なし</td><td>まず試したい。自作の問いだけで足りる。</td></tr>
+<tr><td><b>チャットの AI に頼む（コピーと貼り付け）</b></td><td>AI のチャットアプリ</td><td>頼む文をコピーして送り、返事を貼る</td><td>フォルダも PC も使わず、手元だけで増やしたい。</td></tr>
+<tr><td><b>フォルダで AI に頼む</b></td><td>同期用フォルダ・クラウド同期アプリ・ファイルを読み書きできる AI</td><td>初めに仕組みを作れば、あとは自動</td><td>決まった時刻に AI に作らせたい。</td></tr>
+<tr><td><b>PC で自動で作る</b></td><td>同期用フォルダ・PC の JournaLock</td><td>PC 側の準備が要る</td><td>フォローアップや週のまとめまで自動にしたい。</td></tr>
+</tbody></table></div>
+<p>「PC で自動で作る」以外の3つでは、目標とテーマの「決まった文」の問いを、予定に合わせてアプリが自分で作ります。「PC で自動で作る」では PC が作るので、PC を動かしていないと決まった文の問いも届きません。</p>
+<p>自由記述を深く聞くフォローアップ、あいまいな答えを確かめる問い、振り返りのジャンルの問いは、「PC で自動で作る」のときだけ作られます。目標とテーマの種類の「振り返り」「深掘り」「確認」は、どの AI の増やし方でも使えます。</p>
+<p>「フォルダで AI に頼む」は、同期用フォルダを選んでいないと選べません。</p>
+<div class="note"><b>前の版から上げた人へ</b>前の版で生成の設定を保存していた端末は、増やし方が「PC で自動で作る」になっていることがあります。PC を使っていないなら、ほかの増やし方に変えてください。</div>
+<h3>開いている依頼の一覧</h3>
+<p>「チャットの AI に頼む」と「フォルダで AI に頼む」では、「開いている依頼の一覧 ›」で、返事を待っている依頼（番号・種類・開いた日時）と、手元の問いの数を確かめられます。</p>
+</section>
+
+<section class="pg" id="chat-ai" data-t="チャットの AI に頼む">
+<h2>チャットの AI に頼む</h2>
+<p class="lead">フォルダも PC も要りません。コピーと貼り付けだけで増やします。</p>
+<ol class="steps">
+<li>「AI質問の生成設定」→「増やし方を選ぶ ›」で「チャットの AI に頼む（コピーと貼り付け）」を選んで保存します。</li>
+<li>同じ画面の「問いを増やす ›」を押します。足りない分の依頼が用意されます。依頼が無ければ「今、AI に送る依頼はありません。」と出ます。</li>
+<li>「コピー」でクリップボードへ写すか、「AI のアプリへ送る」で ChatGPT・Claude・Gemini などのアプリに渡します。返事の形の決まりも、文の先頭に自動で入っています。目標の「深掘り」「確認」の依頼には、前の問いと答え（自由記述を含む）が入ります。送る前に画面で中身を確かめられます。</li>
+<li>AI の返事を全部コピーし、「2. 返事を取り込む」の欄に貼って「取り込む」を押します。コードの囲みや空行は自動で取り除きます。</li>
+<li>「取り込んだ問い N 問・取り込めなかった返事 M 行」と、取り込めなかった理由（読めない・依頼に無い番号・文が空か長い・選択肢の形・似た問いがすでにある）が出ます。</li>
+</ol>
+<h3>どれだけ頼むか</h3>
+<p>1回に用意する依頼の数は、「手元に置く問いの数」までの不足分と「1回に補充する数」の小さいほうです。目標・テーマの AI の問いは、1日の上限までです。条件が同じなら、開き直しても同じ依頼番号が使われます。</p>
+<p>「1回に補充する数」が1〜3問と少ないと、貼る回数が増える、という案内が出ます。</p>
+<h3>残り少ないときの知らせ</h3>
+<p>「手元に置く問いの数」が6問以上なら残り5問以下で、1〜5問ならその数を下回ったときに、「問いが残り少なくなりました」と1日1回まで知らせます。知らせを押すと「問いを増やす」が開きます。</p>
+</section>
+
+<section class="pg" id="folder-ai" data-t="フォルダで AI に頼む">
+<h2>フォルダで AI に頼む</h2>
+<p class="lead">フォルダに置いた依頼を外の AI が読み、返事を書くと、アプリが取り込みます。</p>
+<figure>
+<svg viewBox="0 0 760 170" role="img" aria-label="スマホのアプリが依頼を書き、同期アプリでクラウドに上がり、AI が返事を書き、同じ道で戻ってアプリが取り込む図">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+<g font-size="14" fill="currentColor">
+<rect x="10" y="40" width="190" height="90" rx="10" fill="#00a86b" fill-opacity=".15" stroke="#00a86b"/><text x="105" y="76" text-anchor="middle" font-weight="600">スマホ</text><text x="105" y="100" text-anchor="middle">JournaLock</text>
+<rect x="285" y="40" width="190" height="90" rx="10" fill="none" stroke="currentColor"/><text x="380" y="76" text-anchor="middle" font-weight="600">クラウド</text><text x="380" y="100" text-anchor="middle">同期したフォルダ</text>
+<rect x="560" y="40" width="190" height="90" rx="10" fill="none" stroke="currentColor"/><text x="655" y="76" text-anchor="middle" font-weight="600">外の AI</text><text x="655" y="100" text-anchor="middle">予約で毎日動く</text>
+<text x="242" y="56" text-anchor="middle" font-size="12">依頼 requests.md</text>
+<text x="242" y="130" text-anchor="middle" font-size="12">返事 replies.jsonl</text>
+<text x="518" y="56" text-anchor="middle" font-size="12">読む</text>
+<text x="518" y="130" text-anchor="middle" font-size="12">書く</text>
+<text x="380" y="160" text-anchor="middle" font-size="12">スマホとクラウドの間は、同期のアプリが双方向に運ぶ</text>
+</g>
+<g stroke="currentColor" stroke-width="1.6" fill="none">
+<line x1="200" y1="68" x2="283" y2="68" marker-end="url(#ar3)"/>
+<line x1="285" y1="110" x2="202" y2="110" marker-end="url(#ar3)"/>
+<line x1="475" y1="68" x2="558" y2="68" marker-end="url(#ar3)"/>
+<line x1="560" y1="110" x2="477" y2="110" marker-end="url(#ar3)"/>
+</g>
+</svg>
+<figcaption>アプリは同期のたびに依頼を書き直し、返事を読んで検査し、通った問いだけを取り込みます。</figcaption>
+</figure>
+<h3>準備の手順</h3>
+<ol class="steps">
+<li><b>スマホの中に空のフォルダを作る</b>（例: Sync）。内部ストレージの一番上や「ダウンロード」フォルダそのものは、Android の制限で選べません。</li>
+<li><b>同期のアプリでクラウドと双方向につなぐ</b>。Google ドライブのアプリから直接フォルダは選べないため、「Autosync for Google Drive」や「FolderSync」など、スマホのフォルダとクラウドを双方向に同期するアプリを使います。</li>
+<li><b>JournaLock で同期用フォルダを選ぶ</b>。「データと同期」から、手順1のフォルダ（例: Sync）を選びます。中に JournaLock のフォルダができ、依頼は <code>Sync/JournaLock/ai/requests.md</code> にできます。JournaLock のフォルダそのものは選ばないでください（<a href="#data">保存と同期</a>を参照）。</li>
+<li><b>増やし方を「フォルダで AI に頼む」にする</b>。「AI質問の生成設定」→「増やし方を選ぶ ›」。</li>
+<li><b>外の AI に返事を書かせる</b>。クラウド側の <code>JournaLock/ai/README.md</code> を AI に読ませ、<code>ai/requests.md</code> の依頼への返事を <code>ai/replies.jsonl</code> に書かせます。予約で動く AI への頼み方の例:「&lt;同期用フォルダ&gt;/JournaLock/ai/README.md を読み、そのとおりに ai/replies.jsonl へ返事を書いて。これを毎日決まった時刻に実行して」。</li>
+</ol>
+<h3>問いが届くまで</h3>
+<p>同期アプリがクラウドとスマホを同期する間隔と、JournaLock の同期（2時間ごと・アプリを開いたとき・「今すぐ同期」）の組み合わせで取り込まれます。JournaLock の同期が失敗した回は、依頼の書き直しと返事の取り込みも見送ります。AI が返事を書いたのに届かないときは、「データと同期」の「最後の同期」を見てください。</p>
+<div class="note"><b>気をつけること</b>このフォルダを丸ごと同期すると、AI の依頼と返事だけでなく、回答の記録もクラウドにコピーされます。目標の「深掘り」「確認」の依頼には、前の答えも入ります。同期アプリが衝突のときに作る「(conflict …)」付きの写しは、JournaLock は読みません。同期アプリ側でファイルを消すと、もう一方でも消えます。</div>
+</section>
+
+<section class="pg" id="pc" data-t="PC で自動で作る">
+<h2>PC で自動で作る</h2>
+<p class="lead">PC の JournaLock が、決まった時刻に問いを作ります。</p>
+<p>同期用フォルダを PC からも読めるようにしておき、PC 側の JournaLock（別に用意するプログラム）を1日1回動かします。PC はフォルダの答え・目標・設定を読み、新しい問いをフォルダへ書きます。アプリは次の同期でそれを取り込みます。</p>
+<h3>このときだけできること</h3>
+<ul>
+<li><b>フォローアップ</b>: 自由記述に書いたことを、もう一歩深く聞く問い（1回の実行で最大1問）。アプリへの不満や要望の書き込みはふつう題材から外しますが、PC の設定や判定の失敗によっては題材になることがあります。</li>
+<li><b>確認の問い</b>: 「それ」「かな」のようなあいまいな答えに、「私はこう受け取りました。合っていますか？」と4択で確かめる問い。</li>
+<li><b>振り返りの問い</b>: 過去の自分の言葉を引用して振り返る問い。</li>
+<li><b>週のまとめ</b>: PC 側で始める週を設定すると、週の区切り（初めは月曜）に、前の7日分の目標ごとの記録を <code>JournaLock/summary/週のはじめ.md</code> にまとめます。設定しなければ作られません。前の週にまだ確かめられなかった日は、次の週のまとめで1回だけ数え直します。</li>
+<li><b>期限の節目の問い</b>: <a href="#goals">目標とテーマ</a>を参照。</li>
+</ul>
+<h3>予定の見え方</h3>
+<p>目標・テーマの編集画面の下「この目標の状態」→「問いを作る予定」に、PC が最後に作った日・次に作る日と、作れなかったときの理由が出ます。設定を保存した直後は、PC がその設定を読んだと確かめられるまで「未確認」になります。「▸ AI に伝わること」で、AI に渡る内容の要約も読めます。</p>
+<p>PC 側の導入と予約の手順は、この説明書では扱いません。</p>
+</section>
+
+<section class="pg" id="tuning" data-t="生成の量とジャンル">
+<h2>生成の量とジャンル</h2>
+<p class="lead">AI にどれだけ、どんな問いを作らせるかの調整です。</p>
+<p>「AI質問の生成設定」の「生成の量と配分を編集 ›」でまとめて変えます。保存すると、次の同期の後に作る問いから効きます。</p>
+<div class="tbl"><table class="stack"><thead><tr><th>項目</th><th>選べる値</th><th>初めの値</th><th>意味</th></tr></thead><tbody>
+<tr><td>手元に置く問いの数</td><td>1〜100問</td><td>20問</td><td>まだ答えていない AI の問いを、いくつ手元に置くかの目安。</td></tr>
+<tr><td>1回に補充する数</td><td>1〜20問</td><td>10問</td><td>足りないとき、1回で補う数。</td></tr>
+<tr><td>同じ問いを、もう一度出すまで</td><td>空けない・6・12・24時間 など</td><td>6時間</td><td>ゲートに出した時から数えます。チェックを入れて保存すると、手元の未回答の問いにもそろえます。</td></tr>
+<tr><td>フォローアップを作る</td><td>ON/OFF</td><td>ON</td><td>PC で自動で作るときの追加1枠。</td></tr>
+<tr><td>フォローアップの自動停止まで</td><td>1〜36,500日</td><td>5日</td><td>端末に入ってからこの日数で止まります。</td></tr>
+<tr><td>揺さぶりの割合</td><td>0〜100%</td><td>15%</td><td>いつもと違う角度から聞く問いの割合。</td></tr>
+<tr><td>不足ジャンルの補充の割合</td><td>0〜100%</td><td>15%</td><td>出題の少ないジャンルを補う割合。残りは「反応に合わせて選ぶ」。</td></tr>
+</tbody></table></div>
+<p>揺さぶりと補充の合計は100%以下にします。超えると保存できず、入力は残ります。</p>
+<h3>ジャンルと揺さぶり</h3>
+<p>ジャンルは問いの分野（衝動・時間・目的・習慣・価値観・代わりの行動・振り返り など）、揺さぶりは聞き方の角度です。最初はジャンル9種・揺さぶり4種が入っています。</p>
+<ul>
+<li>「＋ ジャンルを追加」「＋ 揺さぶりを追加」で足せます。ID は英数字とアンダースコアだけで、<code>goal</code>・<code>theme</code>・<code>other</code> は使えません。</li>
+<li>カードを押すと、説明文・生成の停止・「質問の自動停止まで」の日数（初め14日）を変えられます。ジャンルには「目標を質問の材料に使う」もあります。</li>
+<li>使わなくなったものは、消さずに「このジャンルでの生成を停止」にできます。消すときは「⋯」→「削除」。どちらも過去の答えや届いた問いは書き換えません。</li>
+<li>ID はあとから変えられません。変えたいときは新しく足して、古いほうを停止します。</li>
+</ul>
+</section>
+
+<!-- ============ データ ============ -->
+<section class="pg" id="data" data-t="保存と同期">
+<h2>保存と同期</h2>
+<p class="lead">データは端末が本体です。同期用フォルダは、外とのやり取りと控えのための場所です。</p>
+<h3>どこに何が残るか</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>データ</th><th>端末</th><th>同期用フォルダへ</th><th>バックアップ</th></tr></thead><tbody>
+<tr><td>回答</td><td>保存</td><td>同期のたびに追記（片道）</td><td>入らない</td></tr>
+<tr><td>自作の質問</td><td>保存</td><td>全部を書き出す（片道）</td><td>入る</td></tr>
+<tr><td>AI の問い</td><td>保存</td><td>PC・フォルダの AI ではフォルダから届く（チャットの AI では画面に貼って取り込む）</td><td>入る</td></tr>
+<tr><td>ラベル・質問セット</td><td>保存</td><td>出さない</td><td>入る</td></tr>
+<tr><td>目標とテーマ</td><td>保存</td><td>休止中・達成済みを除いて書き出す（片道）</td><td>入る（全部）</td></tr>
+<tr><td>ジャンル・揺さぶり・生成の設定</td><td>保存</td><td>書き出す（片道）</td><td>入る</td></tr>
+<tr><td>代打の質問の指定</td><td>保存</td><td>出さない</td><td>入る</td></tr>
+<tr><td>モード1〜3の設定・ロック中に使えるアプリ・アプリへの割り当て・解除時のゲートの設定</td><td>保存</td><td>出さない</td><td>入らない</td></tr>
+</tbody></table></div>
+<p>「片道」は、フォルダのファイルを書き換えても端末には戻らない、という意味です。フォルダから端末の回答履歴へ戻す道もありません。</p>
+<h3>フォルダの中身</h3>
+<div class="tbl"><pre style="margin:0;padding:14px 16px;background:var(--side);border-radius:10px;font-size:14px;line-height:1.6">&lt;選んだフォルダ&gt;/JournaLock/
+├─ はじめにお読みください.md
+├─ ai/        フォルダで AI に頼むときの依頼・返事・説明書
+├─ backup/    バックアップ（1つ。書き出すたびに置き換え）
+├─ summary/   PC が作る週のまとめ
+└─ data/      アプリと PC が使う内部のファイル（回答の記録もここ）</pre></div>
+<p><code>data/</code> の中は開いたり書き換えたりしないでください。</p>
+<h3>同期のタイミング</h3>
+<ul>
+<li>2時間ごとの定期同期、アプリを開いたとき、「データと同期」の「今すぐ同期」。</li>
+<li>生成の設定や目標を保存したときも、すぐ同期を求めます。</li>
+<li>最後の同期の結果（成功・失敗）と時刻は、メイン画面と「データと同期」に出ます。</li>
+</ul>
+<h3>フォルダの選び方</h3>
+<p><b>JournaLock のフォルダが入っている、1つ上のフォルダ</b>（例: Sync）を選びます。初めてなら空のフォルダを選べば、アプリがその中に JournaLock のフォルダを作ります。JournaLock のフォルダそのものを選ぶと、その中にもう1つ JournaLock ができ、前の問いやバックアップが見えなくなります。</p>
+<div class="note"><b>6.1 の画面の案内について</b>6.1 の「データと同期」の案内は、JournaLock のフォルダそのものを選ぶように読めますが、上のとおり1つ上のフォルダを選んでください。1つ上を選んだときに「選び直す」／「このまま使う」の確認が出たら、「このまま使う」を選びます。</div>
+<p>フォルダ名が見えていても、読み書きの許可が切れていると「未設定」として扱います。そのときは選び直してください。</p>
+</section>
+
+<section class="pg" id="backup" data-t="バックアップと復元">
+<h2>バックアップと復元</h2>
+<p class="lead">質問・セット・目標・生成の設定を、1つのファイルに控えます。</p>
+<h3>書き出す</h3>
+<p>「データと同期」→「バックアップを書き出す（前回のバックアップを置き換えます）」。同期用フォルダの <code>backup/</code> に1つだけ残ります。暗号化はしていません。最後に書き出した日時が画面に出ます。</p>
+<p>入るもの・入らないものは <a href="#data">保存と同期</a> の表のとおりです。<b>回答とモードの設定は入りません。</b></p>
+<h3>戻す</h3>
+<ol class="steps">
+<li>「データと同期」→「バックアップから復元」。</li>
+<li>「バックアップから何を戻しますか？」で、戻す種類を1つ以上選びます: 質問・ラベル・質問セット／目標とテーマ／ジャンル・揺さぶりと生成の設定／代打の質問の指定。</li>
+<li>「復元」を押します。</li>
+</ol>
+<ul>
+<li>同じ項目はバックアップの内容で置き換わります。バックアップに無いものは端末に残ります。</li>
+<li>すでに答えた問いが、未回答に戻ることはありません。</li>
+<li><b>取り消せません。</b>質問・ラベル・質問セットと目標は、途中で止まっても戻す前か戻した後のどちらかになります。ジャンル・揺さぶり・生成の設定と代打の質問はその後に戻すので、途中で止まると、こちらだけ前のままになることがあります。</li>
+<li>古い形のバックアップに入っていない種類を選んだときは、何も変えずに「このバックアップには入っていません（以前の形）」と出ます。</li>
+<li>目標や生成の設定を戻した後は、フォルダへ出し直すために同期が始まります。</li>
+</ul>
+</section>
+
+<!-- ============ 参考 ============ -->
+<section class="pg" id="options" data-t="設定と既定値の一覧">
+<h2>設定と既定値の一覧</h2>
+<p class="lead">主な設定の初めの値を、画面ごとにまとめました。</p>
+<p>時刻・時間・日数はすべてピッカーやドラムで選びます。秒数は原則0〜1年分まで選べます。各画面の「保存」は画面の下にあり、保存せずに戻ろうとすると「保存しますか？」（破棄して戻る／編集を続ける／保存）が出ます。</p>
+<h3>モード1: 全体ロック</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>一時ロック</td><td>OFF・上限 2時間・ロック 15分</td></tr>
+<tr><td>朝4時までのロック</td><td>OFF・上限 4時間</td></tr>
+<tr><td>全体禁止時間帯</td><td>OFF・23:00〜07:00</td></tr>
+<tr><td>ロック中に使えるアプリ・★（最大5）</td><td>なし</td></tr>
+</tbody></table></div>
+<h3>モード2: アプリごとの制限（新しいプリセット）</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>連続使用</td><td>OFF・15分使ったら15分ロック</td></tr>
+<tr><td>1日の利用上限</td><td>OFF・1時間</td></tr>
+<tr><td>禁止時間帯</td><td>OFF</td></tr>
+<tr><td>アプリへの割り当て</td><td>制限しない</td></tr>
+</tbody></table></div>
+<h3>モード3: ジャーナル要求</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>対象アプリ</td><td>なし</td></tr>
+<tr><td>アプリごとの質問セット</td><td>全ての質問</td></tr>
+<tr><td>アプリごとにゲートを休む時間</td><td>15分</td></tr>
+<tr><td>質問を休ませる時間（一回きり）</td><td>60分（最小1秒）</td></tr>
+</tbody></table></div>
+<h3>ゲートの設定</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>ロック解除時にジャーナルを要求</td><td>OFF</td></tr>
+<tr><td>回答後、解除時のゲートを休む時間</td><td>0秒</td></tr>
+<tr><td>解除時に「開かずにホームへ戻る」を出す</td><td>ON</td></tr>
+<tr><td>代打の質問</td><td>未設定</td></tr>
+</tbody></table></div>
+<h3>質問セット</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>入れ方</td><td>条件で集める</td></tr>
+<tr><td>出題の繰り返し</td><td>一回きりを先に</td></tr>
+<tr><td>回答後、このセットのゲートを休む時間</td><td>空欄（アプリごとの設定を使う）</td></tr>
+<tr><td>出せる質問が無いときはゲートを出さない</td><td>OFF</td></tr>
+<tr><td>一回きりを条件に関わらず含める</td><td>OFF（「解除時」セットは ON）</td></tr>
+</tbody></table></div>
+<h3>目標とテーマ</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>問いを作る間隔</td><td>1日</td></tr>
+<tr><td>出す時間帯</td><td>終日</td></tr>
+<tr><td>期限</td><td>なし</td></tr>
+<tr><td>問いの文</td><td>決まった文</td></tr>
+<tr><td>選択肢</td><td>「今回は進めた」「覚えていない」（印なし）</td></tr>
+<tr><td>どの日の「した日」に数えるか</td><td>問いを作った日の前日</td></tr>
+<tr><td>1日に作る問いの上限（全体）</td><td>3問</td></tr>
+</tbody></table></div>
+<h3>AI質問の生成設定</h3>
+<div class="tbl"><table><thead><tr><th>項目</th><th>初めの値</th></tr></thead><tbody>
+<tr><td>問いの増やし方</td><td>増やさない（はじめの問いだけ）</td></tr>
+<tr><td>手元に置く問いの数／1回に補充する数</td><td>20問／10問</td></tr>
+<tr><td>同じ問いを、もう一度出すまで</td><td>6時間</td></tr>
+<tr><td>揺さぶり／不足ジャンルの補充</td><td>15%／15%</td></tr>
+<tr><td>新しいジャンルの自動停止まで</td><td>14日</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="pg" id="faq" data-t="迷いやすい動き">
+<h2>迷いやすい動き</h2>
+<p class="lead">「おかしい？」と思ったら、まずここを見てください。</p>
+<h4>同じアプリを使い続けていると、休みが切れてもゲートが出ない</h4>
+<p>ゲートはアプリに切り替わった瞬間だけ判定します。ホームや別のアプリへ移って戻ると出ます。</p>
+<h4>上限を0秒にしたら、明けてもすぐロックされる</h4>
+<p>0秒は「いつでも上限に達している」扱いです。止めたいときはルール自体を OFF にします。</p>
+<h4>禁止時間帯を 00:00〜00:00 にしたら、1分だけロックされた</h4>
+<p>ロックの禁止時間帯は両端の分を含むので、00:00 の1分だけになります。質問の出題時間帯は違い、始まりと終わりが同じなら終日です。</p>
+<h4>自分で作った問いが出なくなった</h4>
+<p>標準の「一回きりを先に」では、AI の問いなど一回きりの問いが残っている間、繰り返しの問いは候補から外れます。<a href="#sets">質問セット</a>の「出題の繰り返し」を見てください。</p>
+<h4>「出せる質問が無いときはゲートを出さない」を ON にしたのにゲートが出た</h4>
+<p>端末に問いが1件も無いときは、内蔵の3問を使うので、ゲートが出ることがあります。</p>
+<h4>保存を押しても画面が閉じない</h4>
+<p>保存できない値があるときは、入力を残したまま、理由を「保存」の上や欄の下に出します。</p>
+<h4>強制停止したら、ロックが消えた？</h4>
+<p>使用時間とロックの期限は残っています。JournaLock を開いて監視が戻ると、まだ期限内のロックも戻ります。止めている間に期限が切れた一時ロックは、戻ったときに明けます。</p>
+<h4>ピン留めしたのに、その問いが出ない</h4>
+<p>ピン留めは「候補に入れる」だけで、必ず出す指定ではありません。</p>
+<h4>「問いが届いていない日」があるのは、しなかったということ？</h4>
+<p>違います。その日に問いが届かなかったというだけで、行動しなかった日とは限りません。</p>
+<h4>AI の問いを消したのに、また出てきた</h4>
+<p>同期の記録が失われたときや、バックアップから戻したときに、もう一度取り込まれることがあります。</p>
+<h4>設定画面が横向きにならない</h4>
+<p>設定と管理の画面は縦向きだけです。</p>
+</section>
+
+<section class="pg" id="trouble" data-t="困ったとき">
+<h2>困ったとき</h2>
+<p class="lead">症状ごとに、上から順に確かめてください。</p>
+<h3>ゲートが出ない</h3>
+<ol class="steps">
+<li>メイン画面で、使用状況アクセス・他のアプリの上に表示・通知が「☑ 設定済み」か。</li>
+<li>状態が「監視中」か。「監視を準備中」のまま、または「設定を読み込めない」と出ていないか。強制停止の後なら、JournaLock を開く。</li>
+<li>高速検知が無効なら、最大4秒待つ。</li>
+<li>モード3で対象アプリに入っているか。休む時間中や、問いの時間帯の外ではないか。</li>
+<li>同じアプリを使い続けていないか（いったん離れて戻る）。</li>
+<li>全体ロックやアプリごとの制限が先に当たっていないか。</li>
+</ol>
+<h3>使用時間が増えない</h3>
+<ol class="steps">
+<li>使用状況アクセスが設定済みか。</li>
+<li>「監視中」か。止まっている間は数えません。</li>
+<li>画面が消えている・ロック解除前・JournaLock や設定や電話を使っている、のどれかではないか（その間は数えません）。</li>
+</ol>
+<h3>同期されない</h3>
+<ol class="steps">
+<li>「同期用フォルダ」が「☑ 設定済み（フォルダ名）」か。読み書きの許可が切れていれば選び直す。</li>
+<li>「データと同期」の「最後の同期」が失敗なら、フォルダを選び直す。</li>
+<li>「今すぐ同期」を押す。</li>
+<li>PC を使っているなら、PC 側も同じ JournaLock フォルダを見ているか。</li>
+</ol>
+<h3>通知が来ない</h3>
+<ol class="steps">
+<li>通知が「☑ 設定済み」か。Android 13 以降は、通知の許可とアプリごとの通知の両方が要ります。</li>
+<li>常駐の通知「JournaLock 監視中」があるか。</li>
+<li>端末の設定で、通知の種類「JournaLock 監視」「JournaLock 警告」「問いの補充」が切られていないか（「問いの補充」は、チャットの AI に頼むときの残り少ないの知らせ）。</li>
+<li>警告の通知は、困ったことが起きたときだけ出ます。来ないのは普通です。</li>
+</ol>
+<h3>こんな表示が出たら</h3>
+<div class="tbl"><table class="stack"><thead><tr><th>表示</th><th>意味と対処</th></tr></thead><tbody>
+<tr><td>回答は保存されていません。ジャーナルは開いたままです。</td><td>答えを保存できませんでした。もう一度「記録して開く」を押します。</td></tr>
+<tr><td>ロック画面を表示できません</td><td>「他のアプリの上に表示」が外れています。許可し直します。</td></tr>
+<tr><td>監視は続いていますが、動作が不安定な可能性があります。</td><td>アプリを開いて状態を確かめます。</td></tr>
+<tr><td>保存データの読込に失敗した記録があります。</td><td>設定・今日の使用時間・質問が初めの状態に戻っているかもしれません。各設定と質問を確かめます。</td></tr>
+<tr><td>監視を停止しました</td><td>使用状況アクセスが取れなくなりました。許可し直してから JournaLock を開きます。</td></tr>
+<tr><td>最後の同期: …（失敗。「データと同期」でフォルダを確認）</td><td>同期用フォルダが使えません。端末だけで使っているなら異常ではありません。</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="pg" id="glossary" data-t="用語集">
+<h2>用語集</h2>
+<div class="tbl"><table class="stack"><thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody>
+<tr><td>ゲート</td><td>アプリを開く前や、ロック解除の直後に出る、1問の質問画面。</td></tr>
+<tr><td>朝4時区切りの日付</td><td>午前4:00を日付の境目にした数え方。0:00〜3:59 は前の日に入ります。</td></tr>
+<tr><td>監視</td><td>どのアプリが前に出ているかを常に確かめ、ロックやゲートを判定する仕組み。</td></tr>
+<tr><td>一回きりの質問</td><td>終われば出なくなる問い。「まだ」の答えなら、休ませてからまた出します。</td></tr>
+<tr><td>休む時間</td><td>答えたあと、同じアプリやセットでゲートを出さない時間。</td></tr>
+<tr><td>出題の間隔</td><td>問いをゲートに出したあと、同じ問いを候補に戻すまでの時間。</td></tr>
+<tr><td>代打の質問</td><td>出せる問いが無いときと、「質問を変える」のときに出す1問。</td></tr>
+<tr><td>質問セット</td><td>アプリごとに、どの問いを出すかを決める入れ物。</td></tr>
+<tr><td>ラベル</td><td>自分で問いに付ける印。端末の中だけで使います。</td></tr>
+<tr><td>ジャンル</td><td>AI が問いに付ける分野。どのジャンルを作るかの配分にも使います。</td></tr>
+<tr><td>揺さぶり</td><td>いつもと違う角度から聞くための、問いの聞き方。</td></tr>
+<tr><td>護美箱</td><td>出題しなくなった問いの置き場。「全ての質問」でだけ見えます。</td></tr>
+<tr><td>目標／テーマ</td><td>決まった間隔で問いを作る元。目標は達成で終わり、テーマは続きます。</td></tr>
+<tr><td>した日</td><td>「した日に数える」印の答えが付いた日。答えた日ではなく、問いを作るときに決めた日（作った日の前日か当日）に数えます。目標ごとに週で数えます。</td></tr>
+<tr><td>問いを作る間隔</td><td>目標・テーマの問いを作る周期。ゲートに出る間隔ではありません。</td></tr>
+<tr><td>問いの増やし方</td><td>AI の問いをどう用意するかの設定。4つから選びます。</td></tr>
+<tr><td>同期用フォルダ</td><td>バックアップや、PC・フォルダの AI とやり取りするために選ぶフォルダ。</td></tr>
+<tr><td>フォローアップ</td><td>自由記述をもう一歩深く聞く、AI の一回きりの問い（PC で自動で作るときだけ）。</td></tr>
+<tr><td>高速検知</td><td>ユーザー補助を使って、アプリの切り替えをすぐ知る仕組み。</td></tr>
+</tbody></table></div>
+</section>
+
+</main>
+</div>
+<footer>JournaLock 取扱説明書（利用者向け）— アプリ 6.1 に合わせた内容です。画面の文言は版によって変わることがあります。</footer>
+
+<script>
+{
+const pages=[...document.querySelectorAll('section.pg')];
+const ids=pages.map(p=>p.id);
+const links=[...document.querySelectorAll('nav.toc a')];
+const toc=document.getElementById('toc');
+const menu=document.getElementById('menu');
+const hits=document.getElementById('hits');
+const q=document.getElementById('q');
+
+for(const p of pages){
+  const i=ids.indexOf(p.id);
+  const pv=pages[i-1],nx=pages[i+1];
+  const d=document.createElement('div');d.className='pn';
+  d.innerHTML=(pv?'<a href="#'+pv.id+'">← '+pv.dataset.t+'</a>':'<span></span>')+(nx?'<a href="#'+nx.id+'">'+nx.dataset.t+' →</a>':'<span></span>');
+  p.appendChild(d);
+}
+
+function show(){
+  const h=location.hash.slice(1);
+  const id=ids.includes(h)?h:'home';
+  pages.forEach(p=>p.classList.toggle('on',p.id===id));
+  links.forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+id));
+  hits.hidden=true;
+  toc.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  const t=pages.find(p=>p.id===id).dataset.t;
+  document.title=(id==='home'?'':t+' — ')+'JournaLock 取扱説明書';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',()=>{q.value='';show()});
+menu.addEventListener('click',()=>{const o=toc.classList.toggle('open');menu.setAttribute('aria-expanded',String(o))});
+
+const esc=s=>s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+q.addEventListener('input',()=>{
+  const v=q.value.trim();
+  if(!v){hits.hidden=true;show();return}
+  pages.forEach(p=>p.classList.remove('on'));
+  const out=[];
+  for(const p of pages){
+    const tx=p.textContent.replace(/\s+/g,' ');
+    const k=tx.indexOf(v);
+    if(k<0)continue;
+    const s=tx.slice(Math.max(0,k-40),k+v.length+60);
+    out.push('<a href="#'+p.id+'"><b>'+esc(p.dataset.t)+'</b><span>…'+esc(s).replace(esc(v),'<mark>'+esc(v)+'</mark>')+'…</span></a>');
+  }
+  hits.innerHTML='<h2>「'+esc(v)+'」の検索結果</h2>'+(out.length?out.join(''):'<p>見つかりませんでした。</p>');
+  hits.hidden=false;
+});
+show();
+}
+</script>
+</body>
+</html>
