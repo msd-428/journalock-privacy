@@ -77,7 +77,7 @@ footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1p
 </head>
 <body>
 <header class="top">
- <b>JournaLock 取扱説明書</b><span>6.1 対応</span>
+ <b>JournaLock 取扱説明書</b><span>6.2 対応</span>
  <input id="q" type="search" placeholder="説明書の中を探す" aria-label="説明書の中を探す">
  <button id="menu" aria-expanded="false" aria-controls="toc">目次</button>
 </header>
@@ -239,7 +239,7 @@ footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1p
 </tbody></table></div>
 <h3>手順</h3>
 <ol class="steps">
-<li>メイン画面の設定の欄を開き、それぞれの「設定を開く」「許可する」「フォルダを選択」を押します。</li>
+<li>メイン画面の設定の欄を開き、それぞれの「設定を開く」「許可する」を押します。同期用フォルダは、初めて設定するときも「データと同期」→「同期用フォルダを選ぶ」から選びます。メイン画面の「フォルダを選択」からも選べますが、そこでは選んだ場所の確かめが出ません。</li>
 <li>使用状況アクセス・他のアプリの上に表示・高速検知では、設定画面へ移る前に、何に使うかの説明が出ます。「同意して設定を開く」で進みます（「同意しない」で閉じれば何も変わりません）。</li>
 <li>必須の3つがそろったら、メイン画面を開くだけで監視が始まります。表示は「監視を準備中」から「監視中」に変わります。</li>
 <li>6つ全部がそろうと、メイン画面の設定の欄は1行に畳まれます。足りないものがあると「未設定の権限または推奨項目があります」と出ます。</li>
@@ -621,7 +621,7 @@ footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1p
 <h3>準備の手順</h3>
 <ol class="steps">
 <li><b>スマホの中に空のフォルダを作る</b>（例: Sync）。内部ストレージの一番上や「ダウンロード」フォルダそのものは、Android の制限で選べません。</li>
-<li><b>同期のアプリでクラウドと双方向につなぐ</b>。Google ドライブのアプリから直接フォルダは選べないため、「Autosync for Google Drive」や「FolderSync」など、スマホのフォルダとクラウドを双方向に同期するアプリを使います。</li>
+<li><b>同期のアプリでクラウドと双方向につなぐ</b>。Google ドライブのアプリから直接フォルダは選べないため、「Autosync for Google Drive」や「FolderSync」など、スマホのフォルダとクラウドを双方向に同期するアプリを使います。スマホの Sync と組にするクラウド側のフォルダも、直下に JournaLock のフォルダが来る階層（例: スマホの Sync ↔ ドライブの Sync）にし、すでにドライブに JournaLock のフォルダがあるなら、その1つ上と組にします。JournaLock で選ぶのはスマホの Sync です。</li>
 <li><b>JournaLock で同期用フォルダを選ぶ</b>。「データと同期」から、手順1のフォルダ（例: Sync）を選びます。中に JournaLock のフォルダができ、依頼は <code>Sync/JournaLock/ai/requests.md</code> にできます。JournaLock のフォルダそのものは選ばないでください（<a href="#data">保存と同期</a>を参照）。</li>
 <li><b>増やし方を「フォルダで AI に頼む」にする</b>。「AI質問の生成設定」→「増やし方を選ぶ ›」。</li>
 <li><b>外の AI に返事を書かせる</b>。クラウド側の <code>JournaLock/ai/README.md</code> を AI に読ませ、<code>ai/requests.md</code> の依頼への返事を <code>ai/replies.jsonl</code> に書かせます。予約で動く AI への頼み方の例:「&lt;同期用フォルダ&gt;/JournaLock/ai/README.md を読み、そのとおりに ai/replies.jsonl へ返事を書いて。これを毎日決まった時刻に実行して」。</li>
@@ -703,8 +703,8 @@ footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1p
 <li>最後の同期の結果（成功・失敗）と時刻は、メイン画面と「データと同期」に出ます。</li>
 </ul>
 <h3>フォルダの選び方</h3>
-<p><b>JournaLock のフォルダが入っている、1つ上のフォルダ</b>（例: Sync）を選びます。初めてなら空のフォルダを選べば、アプリがその中に JournaLock のフォルダを作ります。JournaLock のフォルダそのものを選ぶと、その中にもう1つ JournaLock ができ、前の問いやバックアップが見えなくなります。</p>
-<div class="note"><b>6.1 の画面の案内について</b>6.1 の「データと同期」の案内は、JournaLock のフォルダそのものを選ぶように読めますが、上のとおり1つ上のフォルダを選んでください。1つ上を選んだときに「選び直す」／「このまま使う」の確認が出たら、「このまま使う」を選びます。</div>
+<p><b>JournaLock のフォルダが入っているフォルダ（JournaLock の1つ上）</b>を選びます。初めて使うときは空のフォルダを選ぶと、アプリがその中に JournaLock のフォルダを作ります。たとえば Sync の中に JournaLock があるなら、Sync を選びます。JournaLock のフォルダそのものを選んだまま使うと、その中にもう1つ JournaLock ができ、前の同期用データやバックアップが見えなくなります。</p>
+<p>「データと同期」で選んだ直後に、JournaLock のフォルダそのものと判定したときは、たとえば『「JournaLock」は JournaLock のフォルダそのもののようです。1つ上のフォルダを選んでください。』と案内が出ます。中の ai・backup・data・summary と判定したときは、たとえば『「ai」は、JournaLock のフォルダの中にあるフォルダのようです。2つ上のフォルダを選んでください。』と案内が出ます。案内が出たら「選び直す」で選ぶ画面へ戻れます。「このまま使う」を押すと選んだフォルダが保存されます。1つ上や空のフォルダを選んだときは、通常は確かめを出さずに保存します。たとえば <code>Sync/JournaLock/ai</code> なら、ai から1つ上が JournaLock、2つ上が Sync です。フォルダの名前や中身によっては正しい場所でも確かめが出ることがあり、確かめが出なくても正しいとは限らないので、JournaLock のフォルダが入っているフォルダ（初めてなら空のフォルダ）を選んだと確かめた場合は「このまま使う」で構いません。</p>
 <p>フォルダ名が見えていても、読み書きの許可が切れていると「未設定」として扱います。そのときは選び直してください。</p>
 </section>
 
@@ -887,7 +887,7 @@ footer{font-size:14px;color:var(--mute);padding:24px max(16px,4vw);border-top:1p
 
 </main>
 </div>
-<footer>JournaLock 取扱説明書（利用者向け）— アプリ 6.1 に合わせた内容です。画面の文言は版によって変わることがあります。</footer>
+<footer>JournaLock 取扱説明書（利用者向け）— アプリ 6.2 に合わせた内容です。画面の文言は版によって変わることがあります。</footer>
 
 <script>
 {
